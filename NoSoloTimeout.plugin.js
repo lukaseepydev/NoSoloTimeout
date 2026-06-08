@@ -3,6 +3,7 @@
  * @description Prevents Discord from kicking you after being alone for 3 minutes in a call.
  * @version 0.1.0
  * @author EepyDevLukas
+ * @source https://github.com/lukaseepydev/NoSoloTimeout/blob/main/NoSoloTimeout.plugin.js
  * @website https://eepylukas.neocities.org/
  */
 
