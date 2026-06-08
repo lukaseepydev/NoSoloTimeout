@@ -9,18 +9,13 @@
 
 module.exports = class NoSoloTimeout {
     start() {
-        const m = BdApi.Webpack.getModule(m =>
+        BdApi.Webpack.waitForModule(m =>
             m?.actions?.VOICE_STATE_UPDATES &&
             m?.actions?.CONNECTION_CLOSED &&
             m?.actions?.EMBEDDED_ACTIVITY_CLOSE
-        );
-
-        if (!m) {
-            BdApi.UI.showToast("NoSoloTimeout: Could not find timeout module!", { type: "error" });
-            return;
-        }
-
-        BdApi.Patcher.instead("NoSoloTimeout", m.idleTimeout, "start", () => {});
+        ).then(m => {
+            BdApi.Patcher.instead("NoSoloTimeout", m.idleTimeout, "start", () => {});
+        }) 
         
         BdApi.UI.showToast("NoSoloTimeout enabled!", { type: "success" });
     }
